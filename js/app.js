@@ -314,6 +314,21 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
+      // STEP 3b: Simpan lead ke Google Sheets via Apps Script Web App
+      // Dipakai bareng sama situs WordPress (bentuk data {nama, whatsapp, tipe}).
+      // Fire-and-forget: gak di-await, gak nge-block redirect WhatsApp.
+      // mode 'no-cors' + Content-Type 'text/plain' supaya bebas preflight CORS;
+      // macro baca body mentahnya via e.postData.contents (JSON.parse) — tetap jalan.
+      const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzVUuQPD4qGsaS-aSVZujJ8kjiw-wPNgX85gs8TQ2j_S_LcCeZnxp7BcSNXnfYLXaH2/exec";
+      fetch(SHEETS_WEBAPP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ nama: name, whatsapp: whatsapp, tipe: houseType, source: "website" })
+      }).catch(() => {
+        // Kalau gagal simpan ke Sheet, tetap lanjut ke WhatsApp — jangan ganggu UX.
+      });
+
       // STEP 4: Susun URL WhatsApp
       const destinationNumber = "6281181150666";
       const message = `Halo, saya ${name}. Saya ingin melihat detail rumah Tipe ${houseType} dari Asanna Village.`;
