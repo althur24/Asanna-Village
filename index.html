@@ -97,6 +97,10 @@
     <style>
         html {
             scroll-behavior: smooth;
+            /* Fallback browser lama; 'clip' tidak membuat scroll container
+               sehingga position: sticky di header tetap berfungsi. */
+            overflow-x: hidden;
+            overflow-x: clip;
         }
 
         /* Hero Text Reveal Animation */
@@ -238,7 +242,7 @@
 </head>
 
 <body
-    class="font-display bg-background-light dark:bg-background-dark text-[#32160A] dark:text-[#E8E6DF] overflow-x-hidden antialiased">
+    class="font-display bg-background-light dark:bg-background-dark text-[#32160A] dark:text-[#E8E6DF] overflow-x-clip antialiased">
 
     <!-- Premium Loader -->
     <div id="loader">

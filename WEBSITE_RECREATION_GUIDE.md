@@ -498,7 +498,7 @@ AOS.init({ duration: 1000, once: true, offset: 100, easing: 'ease-out-cubic' });
 
 - **Dark Mode:** Toggle otomatis berdasarkan class `dark` di `<html>`, tidak ada toggle button (kemungkinan mengikuti system preference)
 - **`html` tag:** `class="light" lang="id"` — default light mode
-- **`<body>` classes:** `font-display bg-background-light dark:bg-background-dark text-[#32160A] dark:text-[#E8E6DF] overflow-x-hidden antialiased`
+- **`<body>` classes:** `font-display bg-background-light dark:bg-background-dark text-[#32160A] dark:text-[#E8E6DF] overflow-x-clip antialiased` (pakai `clip`, bukan `hidden`, agar `position: sticky` header tidak rusak; `html` juga punya `overflow-x: clip` dengan fallback `hidden`)
 - **Scroll behavior:** `html { scroll-behavior: smooth; }`
 - **Image loading:** Semua gambar kecuali hero menggunakan `loading="lazy"`
 - **Script loading:** AOS via CDN di akhir `</body>`, kemudian `<script src="js/app.js"></script>`

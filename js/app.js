@@ -466,7 +466,9 @@ function closeMobileMenu() {
   if (mobileMenu && menuIcon) {
     mobileMenu.classList.add('translate-x-full');
     menuIcon.textContent = 'menu';
-    document.body.style.overflow = 'auto'; // Restore scrolling
+    // String kosong agar class Tailwind (overflow-x-clip) di body tetap berlaku,
+    // bukan ditimpa inline style yang membuka scroll horizontal.
+    document.body.style.overflow = '';
   }
 }
 
